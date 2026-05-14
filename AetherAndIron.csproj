@@ -1,0 +1,91 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    AetherAndIron.csproj — Project Configuration File
+    
+    This file tells the .NET build system:
+    • What kind of project this is (WPF Windows app)
+    • Which .NET version to target
+    • Which NuGet packages (external libraries) to include
+    
+    PACKAGE REFERENCES EXPLAINED:
+    Each <PackageReference> pulls a library from NuGet.org during build.
+    You do NOT need to download these manually — "dotnet restore" handles it.
+  -->
+
+  <PropertyGroup>
+    <!-- WPF application: produces a .exe that shows windows -->
+    <OutputType>WinExe</OutputType>
+
+    <!-- Target .NET 8 — the current LTS (Long Term Support) release -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+
+    <!-- UseWPF=true enables XAML compilation and WPF class libraries -->
+    <UseWPF>true</UseWPF>
+
+    <!-- Nullable reference types: compiler warns when a reference might be null -->
+    <Nullable>enable</Nullable>
+
+    <!-- Implicit usings: auto-imports common namespaces (System, System.Collections, etc.) -->
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Application icon — replace with your own .ico file -->
+    <ApplicationIcon>Resources\gear.ico</ApplicationIcon>
+
+    <!-- Assembly metadata -->
+    <AssemblyName>AetherAndIron</AssemblyName>
+    <RootNamespace>AetherAndIron</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>Your Name</Authors>
+    <Description>Aether and Iron Steampunk Boutique POS System</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+    ENTITY FRAMEWORK CORE — SQL Server ORM
+    These three packages work together:
+    • EF Core itself (the ORM framework)
+    • The SQL Server database driver/provider
+    • Design-time tools (for running migrations via CLI: dotnet ef migrations add ...)
+    -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.7" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.7" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.7">
+      <!-- PrivateAssets: this package is only needed during development, not at runtime -->
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.7">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+
+    <!--
+    QUESTPDF — PDF Invoice Generation
+    A modern, pure C# library for creating PDFs using a fluent API.
+    Free for community/open-source use (set LicenseType.Community in code).
+    Used by: Services/InvoiceService.cs
+    -->
+    <PackageReference Include="QuestPDF" Version="2024.3.0" />
+
+    <!--
+    MICROSOFT EXTENSIONS — Dependency Injection & Configuration
+    Provides IServiceCollection, appsettings.json reading, etc.
+    Used for cleanly passing the connection string to DbContext.
+    -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+  </ItemGroup>
+
+  <!--
+  APPLICATION RESOURCES
+  The Invoices folder is created at runtime by InvoiceService.
+  We include it here so the build knows about it for publishing.
+  -->
+  <ItemGroup>
+    <Content Include="Resources\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>
